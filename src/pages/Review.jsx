@@ -10,8 +10,13 @@ import { Link } from 'react-router-dom';
 import { hasKey, makeTranslationTasks } from '../lib/ai';
 import { GROUPS, SpeakBtn, WordDetail, vocabCardId } from '../components/Vocab.jsx';
 import ExerciseSection from '../components/Exercise.jsx';
+import { ACADEMIC_TERM_BY_ID } from '../data/academicWriting.js';
 
 function resolve(c, notebook, errors) {
+  if (c.kind === 'academic') {
+    const t = ACADEMIC_TERM_BY_ID[c.ref];
+    return t && { label: 'Academic Writing · 7-Day Sprint', word: { w: t.term, ipa: t.ipa, pos: t.pos, vi: t.vi, en: t.definition, ex: t.example, col: t.collocations, fam: [], syn: [], ant: [] } };
+  }
   if (c.kind === 'vocab') {
     const [unitId, w] = c.ref.split('|');
     const v = findUnit(unitId)?.content?.vocab.find((x) => x.w === w);
