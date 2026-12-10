@@ -164,12 +164,14 @@ export default function AcademicWritingSprint() {
           <section className="aw-card">
             <div className="aw-section-heading"><div><span className="aw-label">LISTENING</span><h2>Nghe bài học</h2></div><span className="aw-pill">Mobile friendly</span></div>
             <p className="aw-note">Nghe track tiếng Anh, không cần mở transcript. Trên xe buýt, hãy nghe một lượt rồi tự nói từ khóa trước khi xem phần từ vựng.</p>
-            <audio className="aw-audio" controls preload="none" src={`${import.meta.env.BASE_URL}audio/academic-writing/day-${day.day}.mp3`}>
-              Trình duyệt không hỗ trợ phát audio.
-            </audio>
+            <div className="aw-audio-player">
+              <div className="aw-audio-icon">◖))</div>
+              <div className="aw-audio-copy"><b>Audio lesson · Day {day.day}</b><span>Giọng đọc tiếng Anh từ thiết bị. Có thể nghe lặp lại khi di chuyển.</span></div>
+              <span className="aw-audio-badge">LISTEN</span>
+            </div>
             <div className="aw-audio-actions">
-              <button className="aw-button" onClick={() => speak(day.termIds.map((id) => { const t = ACADEMIC_TERM_BY_ID[id]; return `${t.term}. ${t.definition}`; }).join('. '), 0.86)}>▶ Đọc bài bằng giọng thiết bị</button>
-              <button className="aw-button secondary" onClick={() => window.speechSynthesis?.cancel()}>■ Dừng giọng đọc</button>
+              <button className="aw-button primary" onClick={() => speak(day.termIds.map((id) => { const t = ACADEMIC_TERM_BY_ID[id]; return `The word is ${t.term}. ${t.definition}. In Vietnamese, it means ${t.vi}. For example: ${t.example}. Useful collocations: ${t.collocations.join(', ')}.`; }).join('. '), 0.86)}>▶ Phát bài nghe hôm nay</button>
+              <button className="aw-button secondary" onClick={() => window.speechSynthesis?.cancel()}>■ Dừng audio</button>
             </div>
           </section>
 
