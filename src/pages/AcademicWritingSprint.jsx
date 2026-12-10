@@ -126,7 +126,9 @@ function TermCard({ term, compact = false, onExactChecked }) {
         <div className="aw-term-content">
           <div className="aw-original-label">ORIGINAL TEXT · KEEP VERBATIM</div>
           <h4>Definition – nguyên văn</h4>
-          <p className="aw-original-intro">Các câu tiếng Anh bên dưới được giữ nguyên từ tài liệu gốc. Học từng câu, không đổi từ đồng nghĩa.</p>
+          <p className="aw-original-intro">Đoạn gốc đầy đủ, giữ nguyên từ vựng và trật tự câu:</p>
+          <p className="aw-verbatim-paragraph">{term.definition}</p>
+          <p className="aw-original-intro">Bên dưới chỉ tách theo ranh giới câu để luyện nhớ; từng câu tiếng Anh vẫn giữ nguyên tuyệt đối.</p>
           {term.definitionSentences.map((line, i) => (
             <PracticeLine
               key={\`\${term.id}-def-\${i}\`}
@@ -192,6 +194,7 @@ function DefinitionQuiz({ questions, progress, saveProgress, title = 'Definition
         <div><span className="aw-overline">ACTIVE RECALL</span><h2>{title}</h2></div>
         <span className="aw-pill">{questions.length} câu · yêu cầu 80%</span>
       </div>
+      <p className="aw-muted"><b>Part 1: Definition to word. Say the term before the audio gives the answer.</b></p>
       <p className="aw-muted">Đọc định nghĩa đúng nguyên văn từ Track 2 Part 1. Chọn thuật ngữ trước khi xem đáp án.</p>
       {questions.map((q, i) => (
         <div className="aw-quiz-question" key={\`\${q.answer}-\${i}\`}>
@@ -262,6 +265,7 @@ function DailyListening({ day, terms }) {
         <div><span className="aw-overline">LISTENING IMMERSION</span><h2>Nghe thấm dần – bài hôm nay</h2></div>
         <span className="aw-pill">English audio</span>
       </div>
+      <p className="aw-muted"><b>TRACK 1 — GUIDED LISTENING</b><br/>Listen to the word, repeat it aloud, then listen to the meaning and example.</p>
       <p className="aw-muted">Nghe mà chưa nhìn văn bản ở lượt đầu. Lượt hai vừa nghe vừa nhìn. Lượt ba dừng sau mỗi câu và nhắc lại thành tiếng.</p>
       <div className="aw-listen-actions">
         <button type="button" className="aw-button primary" onClick={listenDay}>▶ Nghe nguyên văn bài hôm nay</button>
@@ -418,6 +422,11 @@ export default function AcademicWritingSprint() {
 
           {selectedDay >= 6 && (
             <>
+              <section className="aw-panel">
+                <div className="aw-panel-heading"><div><span className="aw-overline">TRACK 2 · PART 2</span><h2>Word → Meaning</h2></div></div>
+                <p className="aw-verbatim-paragraph">Part 2: Word to meaning. Explain each term in one short English sentence.</p>
+                <p className="aw-muted">Dùng phần định nghĩa nguyên văn ở trên để học thuộc; sau đó thử tự giải thích bằng một câu tiếng Anh ngắn, không nhìn tài liệu.</p>
+              </section>
               <section className="aw-panel">
                 <div className="aw-panel-heading"><div><span className="aw-overline">TRACK 2 · PART 3</span><h2>Ba cặp khái niệm cần phân biệt</h2></div></div>
                 {TRACK_2_PART_3.map((item) => (
