@@ -12,7 +12,6 @@ export const ACADEMIC_TERMS = [
     ],
     example: 'The abstract summarizes the research question, method, and main findings.',
     exampleVi: 'Phần tóm tắt trình bày câu hỏi nghiên cứu, phương pháp và những phát hiện chính.',
-    part1: 'A short summary of the main points of a completed academic paper.',
   },
   {
     id: 'cite',
@@ -26,7 +25,6 @@ export const ACADEMIC_TERMS = [
     ],
     example: 'When you use this idea, you must cite the original author.',
     exampleVi: 'Khi sử dụng ý tưởng này, bạn phải trích dẫn tác giả gốc.',
-    part1: 'To name the source of an idea you use in academic work.',
   },
   {
     id: 'evaluative-writing',
@@ -39,7 +37,6 @@ export const ACADEMIC_TERMS = [
     ],
     example: 'Evaluative writing discusses both the strengths and the limitations of a study.',
     exampleVi: 'Lối viết đánh giá thảo luận cả điểm mạnh lẫn những hạn chế của một nghiên cứu.',
-    part1: 'Writing that weighs different sides and reaches a reasoned conclusion.',
   },
   {
     id: 'descriptive-writing',
@@ -52,7 +49,6 @@ export const ACADEMIC_TERMS = [
     ],
     example: 'Descriptive writing explains the research setting and describes the participants.',
     exampleVi: 'Lối viết miêu tả giải thích bối cảnh nghiên cứu và mô tả những người tham gia.',
-    part1: 'Writing that gives a clear and detailed account of what something is like.',
   },
   {
     id: 'extended-writing',
@@ -64,7 +60,6 @@ export const ACADEMIC_TERMS = [
     ],
     example: 'The assignment requires extended writing supported by academic evidence.',
     exampleVi: 'Bài tập yêu cầu một bài viết học thuật dài, có bằng chứng học thuật hỗ trợ.',
-    part1: 'Detailed academic writing that develops ideas and uses evidence to support or challenge theories.',
   },
   {
     id: 'dissertation',
@@ -76,7 +71,6 @@ export const ACADEMIC_TERMS = [
     ],
     example: 'She is writing a dissertation on technology-assisted language learning.',
     exampleVi: 'Cô ấy đang viết luận văn về việc học ngôn ngữ có sự hỗ trợ của công nghệ.',
-    part1: 'A formal academic work on a specific subject, usually submitted for a university degree.',
   },
   {
     id: 'paraphrase',
@@ -88,7 +82,6 @@ export const ACADEMIC_TERMS = [
     ],
     example: 'You should paraphrase the source carefully and cite the author.',
     exampleVi: 'Bạn nên diễn đạt lại nguồn tài liệu một cách cẩn thận và trích dẫn tác giả.',
-    part1: 'To express another person’s idea in your own words and acknowledge the source.',
   },
   {
     id: 'plagiarism',
@@ -102,7 +95,6 @@ export const ACADEMIC_TERMS = [
     ],
     example: 'Copying a paragraph without acknowledgement is plagiarism.',
     exampleVi: 'Sao chép một đoạn văn mà không ghi nhận nguồn là hành vi đạo văn.',
-    part1: 'Presenting another person’s words or ideas as your own without acknowledgement.',
   },
   {
     id: 'referencing',
@@ -117,7 +109,6 @@ export const ACADEMIC_TERMS = [
     ],
     example: 'Use APA referencing consistently throughout your dissertation.',
     exampleVi: 'Hãy sử dụng cách ghi tài liệu tham khảo theo APA một cách nhất quán trong toàn bộ luận văn.',
-    part1: 'The academic process of acknowledging sources, for example through APA style.',
   },
   {
     id: 'tutorial',
@@ -129,24 +120,12 @@ export const ACADEMIC_TERMS = [
     ],
     example: 'I discussed my research question with my supervisor during a tutorial.',
     exampleVi: 'Tôi đã thảo luận câu hỏi nghiên cứu với người hướng dẫn trong một buổi trao đổi học thuật.',
-    part1: 'A meeting with a tutor for academic guidance and support.',
   },
 ];
 
 export const ACADEMIC_TERM_BY_ID = Object.fromEntries(ACADEMIC_TERMS.map((t) => [t.id, t]));
 
-export const TRACK_2_PART_1 = [
-  'A short summary of the main points of a completed academic paper.',
-  'To name the source of an idea you use in academic work.',
-  'Writing that weighs different sides and reaches a reasoned conclusion.',
-  'Writing that gives a clear and detailed account of what something is like.',
-  'Detailed academic writing that develops ideas and uses evidence to support or challenge theories.',
-  'A formal academic work on a specific subject, usually submitted for a university degree.',
-  'To express another person’s idea in your own words and acknowledge the source.',
-  'Presenting another person’s words or ideas as your own without acknowledgement.',
-  'The academic process of acknowledging sources, for example through APA style.',
-  'A meeting with a tutor for academic guidance and support.',
-];
+export const TRACK_2_PART_1 = ACADEMIC_TERMS.map((term) => term.definition);
 
 export const TRACK_2_PART_3 = [
   {
