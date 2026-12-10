@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "audio": "node scripts/gen-audio.mjs",
-    "test": "node scripts/test.mjs"
+    "test": "node scripts/test.mjs",
+    "audio:academic": "node scripts/gen-academic-audio.mjs"
   },
   "dependencies": {
     "firebase": "^11.10.0",
