@@ -244,7 +244,7 @@ function DailyListening({ day, terms }) {
     window.speechSynthesis.cancel();
     setQuizPlaying(true);
     const items = terms.map((t, i) => ([
-      { text: `Question ${i + 1}. ${t.part1}`, rate: 0.8, pause: 4200 },
+      { text: `Question ${i + 1}. ${t.definition}`, rate: 0.8, pause: 5200 },
       { text: `The answer is ${t.term}.`, rate: 0.82, pause: 1400 },
     ])).flat();
     const stop = speechSequence(items, () => { setQuizPlaying(false); setStopSequence(null); });
