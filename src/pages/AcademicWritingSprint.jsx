@@ -318,7 +318,7 @@ export default function AcademicWritingSprint() {
   }
 
   const questions = useMemo(
-    () => terms.map((t) => ({ prompt: t.part1, answer: t.term })),
+    () => terms.map((t) => ({ prompt: TRACK_2_PART_1[ACADEMIC_TERMS.findIndex((source) => source.id === t.id)], answer: t.term })),
     [terms],
   );
 
