@@ -90,7 +90,7 @@ function PracticeLine({ id, label, target, translation, onChecked }) {
       <textarea
         className="aw-memory-input"
         value={answer}
-        onChange={(e) => { setAnswer(e.target.value); setResult(null); }}
+        onChange={(e) => { setAnswer(e.target.value); setResult(null); onChecked?.(false); }}
         placeholder="Che câu gốc, nghe lại rồi gõ nguyên văn câu tiếng Anh tại đây…"
         rows={3}
         spellCheck="false"
@@ -322,8 +322,10 @@ export default function AcademicWritingSprint() {
     [terms],
   );
 
-  const dayPassed = saved.checks.length === day.tasks.length && saved.score !== null && saved.score >= 80;
   const dayExactLines = terms.reduce((n, t) => n + t.definitionSentences.length + 1, 0);
+  const exactRequired = selectedDay <= 5 || selectedDay === 7;
+  const exactPassed = !exactRequired || exactCount === dayExactLines;
+  const dayPassed = saved.checks.length === day.tasks.length && saved.score !== null && saved.score >= 80 && exactPassed;
 
   return (
     <div className="aw-page">
@@ -410,7 +412,7 @@ export default function AcademicWritingSprint() {
                 />
               ))}
             </div>
-            {selectedDay <= 5 && <p className="aw-muted">Đã kiểm tra nguyên văn: {exactCount}/{dayExactLines} câu ở ngày này. Mỗi câu phải khớp hoàn toàn mới được tính là đã nhớ chính xác.</p>}
+            {selectedDay !== 6 && <p className="aw-muted">Đã kiểm tra nguyên văn: {exactCount}/{dayExactLines} câu ở ngày này. {exactRequired ? 'Tất cả câu định nghĩa và ví dụ phải khớp hoàn toàn để đạt chuẩn.' : 'Đây là phần ôn lại; tiếp tục luyện các câu chưa chắc.'}</p>}
           </section>
 
           <DefinitionQuiz
@@ -454,7 +456,7 @@ export default function AcademicWritingSprint() {
           </section>
 
           <section className={`aw-panel aw-completion ${dayPassed ? 'passed' : ''}`}>
-            <div><span className="aw-overline">DAILY STANDARD</span><h2>{dayPassed ? 'Ngày học đã đạt chuẩn' : 'Chưa hoàn thành ngày học'}</h2><p>{dayPassed ? 'Đã hoàn thành checklist và đạt ít nhất 80% quiz.' : 'Hoàn thành checklist và đạt ít nhất 80% quiz để qua ngày.'}</p></div>
+            <div><span className="aw-overline">DAILY STANDARD</span><h2>{dayPassed ? 'Ngày học đã đạt chuẩn' : 'Chưa hoàn thành ngày học'}</h2><p>{dayPassed ? 'Đã hoàn thành checklist, đạt ít nhất 80% quiz và đạt yêu cầu nhớ nguyên văn.' : `Cần hoàn thành checklist, đạt ít nhất 80% quiz${exactRequired ? ` và gõ khớp nguyên văn đủ ${dayExactLines} câu (hiện ${exactCount}/${dayExactLines}).` : '.'}`}</p></div>
             <span className="aw-completion-mark">{dayPassed ? '✓' : `${saved.checks.length}/${day.tasks.length}`}</span>
           </section>
 
