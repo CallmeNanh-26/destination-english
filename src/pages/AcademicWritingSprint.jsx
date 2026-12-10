@@ -117,7 +117,7 @@ function TermCard({ term, compact = false, onExactChecked }) {
       <button type="button" className="aw-term-summary" onClick={() => setExpanded((v) => !v)}>
         <span className="aw-term-number">{String(ACADEMIC_TERMS.findIndex((t) => t.id === term.id) + 1).padStart(2, '0')}</span>
         <span className="aw-term-title">
-          <b>{term.term}</b>
+          <b>{term.sourceHeading || term.term}</b>
           <small>{term.vi}</small>
         </span>
         <span className="aw-expand-indicator">{expanded ? '−' : '+'}</span>
@@ -140,16 +140,15 @@ function TermCard({ term, compact = false, onExactChecked }) {
             />
           ))}
           <div className="aw-vietnamese-source">
-            <b>Nghĩa tiếng Việt trong tài liệu gốc</b>
+            <b>Giải nghĩa tiếng Việt</b>
             <p>{term.vi}</p>
           </div>
-          <h4>Example – nguyên văn</h4>
+          <h4>Câu ví dụ bổ trợ – không thuộc đoạn định nghĩa vừa xác nhận</h4>
           <PracticeLine
             id={`${term.id}:example`}
-            label="Example sentence"
+            label="Supplementary example"
             target={term.example}
             translation={term.exampleVi}
-            onChecked={(ok) => onExactChecked?.(`${term.id}:example`, ok)}
           />
           <div className="aw-recall-row">
             <button type="button" className="aw-button secondary" onClick={() => speak(`${term.term}. ${term.definition}. Example. ${term.example}`, 0.82)}>
@@ -235,7 +234,7 @@ function DailyListening({ day, terms }) {
     const lines = terms.flatMap((t) => [
       { text: `The term is ${t.term}.`, rate: 0.78, pause: 450 },
       ...t.definitionSentences.map((s) => ({ text: s.en, rate: 0.8, pause: 500 })),
-      { text: `Example.`, rate: 0.8, pause: 250 },
+      { text: `Supplementary example.`, rate: 0.8, pause: 250 },
       { text: t.example, rate: 0.82, pause: 900 },
     ]);
     speak(lines.map((x) => x.text).join(' ... '), 0.82);
@@ -291,7 +290,7 @@ export default function AcademicWritingSprint() {
   const saved = allProgress[keyForDay(selectedDay)] || emptyProgress;
   const terms = useMemo(() => day.termIds.map((id) => ACADEMIC_TERM_BY_ID[id]).filter(Boolean), [day]);
   const dueAcademic = dueCards(cards).filter((c) => c.kind === 'academic').length;
-  const exactCount = Object.values(saved.exact || {}).filter(Boolean).length;
+  const exactCount = Object.entries(saved.exact || {}).filter(([key, value]) => key.includes(':definition:') && value).length;
   const totalChecks = SPRINT_DAYS.reduce((n, d) => n + d.tasks.length, 0);
   const completedChecks = SPRINT_DAYS.reduce((n, d) => n + (allProgress[keyForDay(d.day)]?.checks?.length || 0), 0);
   const completedDays = SPRINT_DAYS.filter((d) => {
@@ -322,7 +321,7 @@ export default function AcademicWritingSprint() {
     [terms],
   );
 
-  const dayExactLines = terms.reduce((n, t) => n + t.definitionSentences.length + 1, 0);
+  const dayExactLines = terms.reduce((n, t) => n + t.definitionSentences.length, 0);
   const exactRequired = selectedDay <= 5 || selectedDay === 7;
   const exactPassed = !exactRequired || exactCount === dayExactLines;
   const dayPassed = saved.checks.length === day.tasks.length && saved.score !== null && saved.score >= 80 && exactPassed;
@@ -344,12 +343,12 @@ export default function AcademicWritingSprint() {
       <section className="aw-panel aw-method">
         <div className="aw-panel-heading"><div><span className="aw-overline">HOW TO LEARN</span><h2>Nguyên tắc học trong tuần này</h2></div><Link className="aw-text-link" to="/review">Hàng đợi FSRS →</Link></div>
         <div className="aw-rule-grid">
-          <div><b>Giữ nguyên</b><span>Không sửa định nghĩa, ví dụ, cụm từ hay trật tự câu trong tài liệu gốc.</span></div>
+          <div><b>Giữ nguyên</b><span>Không sửa định nghĩa, từ ngữ hay trật tự câu trong văn bản gốc.</span></div>
           <div><b>Hiểu trước khi thuộc</b><span>Mỗi câu có nghĩa tiếng Việt sát nội dung, không chỉ dịch mỗi thuật ngữ.</span></div>
           <div><b>Nghe – nhắc lại – gõ</b><span>Nghe chậm, shadowing, che câu gốc rồi gõ lại từng câu.</span></div>
           <div><b>Kiểm tra nghiêm</b><span>Đối chiếu chính xác từ, thứ tự, hoa/thường và dấu câu.</span></div>
         </div>
-        <p className="aw-muted">Các câu tiếng Anh và ví dụ hiển thị trong từng thẻ được lấy nguyên văn từ Academic_Writing_Vocabulary_Transcript.txt. Phần tiếng Việt bên dưới giải thích nghĩa của từng câu và giữ lại bản dịch tổng thể trong tài liệu gốc.</p>
+        <p className="aw-muted">Phần định nghĩa tiếng Anh hiển thị trong từng thẻ được cập nhật theo đúng văn bản bạn vừa cung cấp. Các câu ví dụ ở cuối mỗi thẻ chỉ là nội dung bổ trợ, không thuộc phần định nghĩa cần học thuộc.</p>
       </section>
 
       <section className="aw-panel aw-timeline">
@@ -412,7 +411,7 @@ export default function AcademicWritingSprint() {
                 />
               ))}
             </div>
-            {selectedDay !== 6 && <p className="aw-muted">Đã kiểm tra nguyên văn: {exactCount}/{dayExactLines} câu ở ngày này. {exactRequired ? 'Tất cả câu định nghĩa và ví dụ phải khớp hoàn toàn để đạt chuẩn.' : 'Đây là phần ôn lại; tiếp tục luyện các câu chưa chắc.'}</p>}
+            {selectedDay !== 6 && <p className="aw-muted">Đã kiểm tra nguyên văn: {exactCount}/{dayExactLines} câu ở ngày này. {exactRequired ? 'Tất cả câu trong phần định nghĩa phải khớp hoàn toàn để đạt chuẩn.' : 'Đây là phần ôn lại; tiếp tục luyện các câu chưa chắc.'}</p>}
           </section>
 
           <DefinitionQuiz
