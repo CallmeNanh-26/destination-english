@@ -399,3 +399,5 @@ hr { border: none; border-top: 1px solid var(--border); margin: 18px 0; }
   .aw-hint{width:100%}
   .aw-page-nav{align-items:center}
 }
+
+.aw-verbatim-paragraph{font-size:.92rem;line-height:1.75;font-weight:600;background:var(--surface-2);border-left:3px solid var(--primary);padding:11px 13px;border-radius:0 10px 10px 0;margin:6px 0 10px;white-space:normal}
