@@ -164,7 +164,7 @@ export default function AcademicWritingSprint() {
           <section className="aw-card">
             <div className="aw-section-heading"><div><span className="aw-label">LISTENING</span><h2>Nghe bài học</h2></div><span className="aw-pill">Mobile friendly</span></div>
             <p className="aw-note">Nghe track tiếng Anh, không cần mở transcript. Trên xe buýt, hãy nghe một lượt rồi tự nói từ khóa trước khi xem phần từ vựng.</p>
-            <audio className="aw-audio" controls preload="none" src={`/audio/academic-writing/day-${day.day}.mp3`}>
+            <audio className="aw-audio" controls preload="none" src={`${import.meta.env.BASE_URL}audio/academic-writing/day-${day.day}.mp3`}>
               Trình duyệt không hỗ trợ phát audio.
             </audio>
             <div className="aw-audio-actions">
