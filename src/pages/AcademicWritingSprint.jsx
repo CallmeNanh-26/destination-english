@@ -6,8 +6,8 @@ import { addCard, dueCards } from '../lib/srs.js';
 import { speak } from '../lib/speech.js';
 
 const START = new Date(2026, 11, 11);
-const keyForDay = (day) => \`aw7:day:\${day}\`;
-const cardId = (id) => \`aw:\${id}\`;
+const keyForDay = (day) => `aw7:day:${day}`;
+const cardId = (id) => `aw:${id}`;
 const dayIndexNow = () => {
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -100,10 +100,10 @@ function PracticeLine({ id, label, target, translation, onChecked }) {
         <span className="aw-hint">So khớp cả từ, thứ tự, hoa/thường và dấu câu.</span>
       </div>
       {result && (
-        <div className={\`aw-match \${result.correct ? 'correct' : 'incorrect'}\`}>
+        <div className={`aw-match ${result.correct ? 'correct' : 'incorrect'}`}>
           {result.correct
             ? '✓ Khớp nguyên văn hoàn toàn.'
-            : \`Chưa khớp. Vị trí lệch đầu tiên: từ thứ \${result.mismatch?.index}. Câu gốc: “\${result.mismatch?.expected}”; câu bạn gõ: “\${result.mismatch?.actual}”.\`}
+            : `Chưa khớp. Vị trí lệch đầu tiên: từ thứ ${result.mismatch?.index}. Câu gốc: “${result.mismatch?.expected}”; câu bạn gõ: “${result.mismatch?.actual}”.`}
         </div>
       )}
     </div>
@@ -131,12 +131,12 @@ function TermCard({ term, compact = false, onExactChecked }) {
           <p className="aw-original-intro">Bên dưới chỉ tách theo ranh giới câu để luyện nhớ; từng câu tiếng Anh vẫn giữ nguyên tuyệt đối.</p>
           {term.definitionSentences.map((line, i) => (
             <PracticeLine
-              key={\`\${term.id}-def-\${i}\`}
-              id={\`\${term.id}:definition:\${i}\`}
-              label={\`Definition · Sentence \${i + 1}\`}
+              key={`${term.id}-def-${i}`}
+              id={`${term.id}:definition:${i}`}
+              label={`Definition · Sentence ${i + 1}`}
               target={line.en}
               translation={line.vi}
-              onChecked={(ok) => onExactChecked?.(\`\${term.id}:definition:\${i}\`, ok)}
+              onChecked={(ok) => onExactChecked?.(`${term.id}:definition:${i}`, ok)}
             />
           ))}
           <div className="aw-vietnamese-source">
@@ -145,14 +145,14 @@ function TermCard({ term, compact = false, onExactChecked }) {
           </div>
           <h4>Example – nguyên văn</h4>
           <PracticeLine
-            id={\`\${term.id}:example\`}
+            id={`${term.id}:example`}
             label="Example sentence"
             target={term.example}
             translation={term.exampleVi}
-            onChecked={(ok) => onExactChecked?.(\`\${term.id}:example\`, ok)}
+            onChecked={(ok) => onExactChecked?.(`${term.id}:example`, ok)}
           />
           <div className="aw-recall-row">
-            <button type="button" className="aw-button secondary" onClick={() => speak(\`\${term.term}. \${term.definition}. Example. \${term.example}\`, 0.82)}>
+            <button type="button" className="aw-button secondary" onClick={() => speak(`${term.term}. ${term.definition}. Example. ${term.example}`, 0.82)}>
               ▶ Nghe cả thuật ngữ + định nghĩa + ví dụ
             </button>
             <button type="button" className="aw-button secondary" onClick={() => speak(term.term, 0.78)}>
@@ -197,7 +197,7 @@ function DefinitionQuiz({ questions, progress, saveProgress, title = 'Definition
       <p className="aw-muted"><b>Part 1: Definition to word. Say the term before the audio gives the answer.</b></p>
       <p className="aw-muted">Đọc định nghĩa đúng nguyên văn từ Track 2 Part 1. Chọn thuật ngữ trước khi xem đáp án.</p>
       {questions.map((q, i) => (
-        <div className="aw-quiz-question" key={\`\${q.answer}-\${i}\`}>
+        <div className="aw-quiz-question" key={`${q.answer}-${i}`}>
           <b>{i + 1}. {q.prompt}</b>
           <div className="aw-quiz-options">
             {options[i].map((option) => {
@@ -208,7 +208,7 @@ function DefinitionQuiz({ questions, progress, saveProgress, title = 'Definition
                 <button
                   type="button"
                   key={option}
-                  className={\`aw-option \${chosen ? 'picked' : ''} \${right ? 'right' : ''} \${wrong ? 'wrong' : ''}\`}
+                  className={`aw-option ${chosen ? 'picked' : ''} ${right ? 'right' : ''} ${wrong ? 'wrong' : ''}`}
                   disabled={submitted}
                   onClick={() => setAnswers((old) => ({ ...old, [i]: option }))}
                 >{option}</button>
@@ -233,9 +233,9 @@ function DailyListening({ day, terms }) {
 
   function listenDay() {
     const lines = terms.flatMap((t) => [
-      { text: \`The term is \${t.term}.\`, rate: 0.78, pause: 450 },
+      { text: `The term is ${t.term}.`, rate: 0.78, pause: 450 },
       ...t.definitionSentences.map((s) => ({ text: s.en, rate: 0.8, pause: 500 })),
-      { text: \`Example.\`, rate: 0.8, pause: 250 },
+      { text: `Example.`, rate: 0.8, pause: 250 },
       { text: t.example, rate: 0.82, pause: 900 },
     ]);
     speak(lines.map((x) => x.text).join(' ... '), 0.82);
@@ -245,8 +245,8 @@ function DailyListening({ day, terms }) {
     window.speechSynthesis.cancel();
     setQuizPlaying(true);
     const items = terms.map((t, i) => ([
-      { text: \`Question \${i + 1}. \${t.part1}\`, rate: 0.8, pause: 4200 },
-      { text: \`The answer is \${t.term}.\`, rate: 0.82, pause: 1400 },
+      { text: `Question ${i + 1}. ${t.part1}`, rate: 0.8, pause: 4200 },
+      { text: `The answer is ${t.term}.`, rate: 0.82, pause: 1400 },
     ])).flat();
     const stop = speechSequence(items, () => { setQuizPlaying(false); setStopSequence(null); });
     setStopSequence(() => stop);
@@ -336,7 +336,7 @@ export default function AcademicWritingSprint() {
           <div><strong>{completedDays}/7</strong><span>ngày đạt chuẩn</span></div>
           <div><strong>{dueAcademic}</strong><span>thẻ FSRS đến hạn</span></div>
         </div>
-        <div className="aw-progress"><span style={{ width: \`\${Math.round((completedChecks / totalChecks) * 100)}%\` }} /></div>
+        <div className="aw-progress"><span style={{ width: `${Math.round((completedChecks / totalChecks) * 100)}%` }} /></div>
       </header>
 
       <section className="aw-panel aw-method">
@@ -376,10 +376,10 @@ export default function AcademicWritingSprint() {
               const p = allProgress[keyForDay(d.day)] || emptyProgress;
               const done = p.checks.length === d.tasks.length && p.score !== null && p.score >= 80;
               return (
-                <button key={d.day} type="button" className={\`aw-day-button \${selectedDay === d.day ? 'active' : ''}\`} onClick={() => setSelectedDay(d.day)}>
+                <button key={d.day} type="button" className={`aw-day-button ${selectedDay === d.day ? 'active' : ''}`} onClick={() => setSelectedDay(d.day)}>
                   <span className="aw-day-number">{String(d.day).padStart(2, '0')}</span>
                   <span className="aw-day-title"><b>Day {d.day}</b><small>{d.title}</small><small className="aw-day-date">{dateLabel(d.day - 1)} · {d.minutes} phút</small></span>
-                  <span className={\`aw-status \${done ? 'done' : ''}\`}>{done ? '✓' : '○'}</span>
+                  <span className={`aw-status ${done ? 'done' : ''}`}>{done ? '✓' : '○'}</span>
                 </button>
               );
             })}
@@ -453,9 +453,9 @@ export default function AcademicWritingSprint() {
             </div>
           </section>
 
-          <section className={\`aw-panel aw-completion \${dayPassed ? 'passed' : ''}\`}>
+          <section className={`aw-panel aw-completion ${dayPassed ? 'passed' : ''}`}>
             <div><span className="aw-overline">DAILY STANDARD</span><h2>{dayPassed ? 'Ngày học đã đạt chuẩn' : 'Chưa hoàn thành ngày học'}</h2><p>{dayPassed ? 'Đã hoàn thành checklist và đạt ít nhất 80% quiz.' : 'Hoàn thành checklist và đạt ít nhất 80% quiz để qua ngày.'}</p></div>
-            <span className="aw-completion-mark">{dayPassed ? '✓' : \`\${saved.checks.length}/\${day.tasks.length}\`}</span>
+            <span className="aw-completion-mark">{dayPassed ? '✓' : `${saved.checks.length}/${day.tasks.length}`}</span>
           </section>
 
           <div className="aw-page-nav">
