@@ -9,11 +9,13 @@ import Review from './pages/Review.jsx';
 import Errors from './pages/Errors.jsx';
 import Settings from './pages/Settings.jsx';
 import AccountPage, { AccountChip } from './components/Account.jsx';
+import AcademicWritingSprint from './pages/AcademicWritingSprint.jsx';
 
 const NAV = [
   { to: '/', icon: '🏠', label: 'Trang chủ', end: true },
   { to: '/grammar', icon: '📐', label: 'Ngữ pháp' },
   { to: '/review', icon: '🔁', label: 'Ôn tập', due: true },
+  { to: '/academic-writing', icon: '📘', label: '7-Day Sprint' },
   { to: '/notebook', icon: '📒', label: 'Sổ tay' },
   { to: '/errors', icon: '🩹', label: 'Lỗi sai' },
   { to: '/settings', icon: '⚙️', label: 'Cài đặt' },
@@ -52,6 +54,7 @@ export default function App() {
           <Route path="/unit/:id" element={<UnitPage />} />
           <Route path="/grammar" element={<GrammarList />} />
           <Route path="/review" element={<Review />} />
+          <Route path="/academic-writing" element={<AcademicWritingSprint />} />
           <Route path="/notebook" element={<Notebook />} />
           <Route path="/errors" element={<Errors />} />
           <Route path="/settings" element={<Settings />} />
