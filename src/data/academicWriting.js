@@ -4,11 +4,11 @@ export const ACADEMIC_TERMS = [
   {
     id: 'abstract',
     term: 'abstract',
-    vi: 'Tóm tắt ngắn các ý chính của một văn bản học thuật đã hoàn thành; giúp người đọc nắm nhanh nội dung bài viết.',
-    definition: 'A short summary of the main points of a completed academic text. It gives readers a quick overview of a paper or journal article.',
+    vi: "Bản tóm tắt ngắn các ý chính của một văn bản học thuật, được viết sau khi bài báo hoàn thành, khi tác giả đã có cái nhìn rõ ràng về nội dung. Abstract được viết để cung cấp cho người đọc cái nhìn khái quát ngắn gọn về một bài báo khoa học, chẳng hạn.",
+    definition: "A short summary of the main points of an academic text that is written after a paper has been completed, when the author has a clear idea of the content. An abstract is written to give the reader a brief overview ofa journal article, for example.",
     definitionSentences: [
-      { en: 'A short summary of the main points of a completed academic text.', vi: 'Một bản tóm tắt ngắn các ý chính của một văn bản học thuật đã hoàn thành.' },
-      { en: 'It gives readers a quick overview of a paper or journal article.', vi: 'Nó giúp người đọc nhanh chóng nắm được tổng quan về một bài viết hoặc bài báo khoa học.' },
+      { en: "A short summary of the main points of an academic text that is written after a paper has been completed, when the author has a clear idea of the content.", vi: "Bản tóm tắt ngắn các ý chính của một văn bản học thuật, được viết sau khi bài báo hoàn thành, khi tác giả đã có cái nhìn rõ ràng về nội dung." },
+      { en: "An abstract is written to give the reader a brief overview ofa journal article, for example.", vi: "Abstract được viết để cung cấp cho người đọc cái nhìn khái quát ngắn gọn về một bài báo khoa học, chẳng hạn." },
     ],
     example: 'The abstract summarizes the research question, method, and main findings.',
     exampleVi: 'Phần tóm tắt trình bày câu hỏi nghiên cứu, phương pháp và những phát hiện chính.',
@@ -17,11 +17,12 @@ export const ACADEMIC_TERMS = [
   {
     id: 'cite',
     term: 'cite',
-    vi: 'Trích dẫn hoặc nêu nguồn của ý tưởng, thông tin được sử dụng trong bài học thuật.',
-    definition: 'To name or refer to the source of an idea or information used in academic work. You can cite an author in the text, in a footnote, or when giving a talk.',
+    sourceHeading: "Cite （sources）",
+    vi: "Dẫn đến hoặc nêu nguồn của một ý tưởng được sử dụng trong công trình học thuật. Việc này có thể là trích dẫn trong nội dung đối với một tác giả, một mục tài liệu trong danh mục tham khảo hoặc chú thích cuối trang, hoặc một lời dẫn nguồn bằng lời trong bài nói hay bài giảng.",
+    definition: "To refer to the source of an idea used in academic work. This may be an in-text reference to an author, a reference in a bibliography or footnote or a verbal reference in a talk or lecture.",
     definitionSentences: [
-      { en: 'To name or refer to the source of an idea or information used in academic work.', vi: 'Nêu tên hoặc dẫn đến nguồn của một ý tưởng hay thông tin được sử dụng trong công trình học thuật.' },
-      { en: 'You can cite an author in the text, in a footnote, or when giving a talk.', vi: 'Bạn có thể trích dẫn tác giả trong phần nội dung, trong chú thích cuối trang hoặc khi thuyết trình.' },
+      { en: "To refer to the source of an idea used in academic work.", vi: "Dẫn đến hoặc nêu nguồn của một ý tưởng được sử dụng trong công trình học thuật." },
+      { en: "This may be an in-text reference to an author, a reference in a bibliography or footnote or a verbal reference in a talk or lecture.", vi: "Việc này có thể là trích dẫn trong nội dung đối với một tác giả, một mục tài liệu trong danh mục tham khảo hoặc chú thích cuối trang, hoặc một lời dẫn nguồn bằng lời trong bài nói hay bài giảng." },
     ],
     example: 'When you use this idea, you must cite the original author.',
     exampleVi: 'Khi sử dụng ý tưởng này, bạn phải trích dẫn tác giả gốc.',
@@ -30,11 +31,11 @@ export const ACADEMIC_TERMS = [
   {
     id: 'evaluative-writing',
     term: 'evaluative writing',
-    vi: 'Lối viết đánh giá, cân nhắc các khía cạnh và bằng chứng rồi đưa ra kết luận có lập luận.',
-    definition: 'Writing that considers different sides of a topic, weighs the evidence, and reaches a reasoned conclusion. It is also called analytical writing.',
+    vi: "Lối viết trình bày một lập luận cân bằng, xem xét tất cả các khía cạnh của một chủ đề và rút ra kết luận dựa trên những ý tưởng đã được trình bày. Còn được gọi là lối viết phân tích.",
+    definition: "Writing that presents a balanced argument，taking into consideration all aspects of a topic and drawing a conclusion based on the ideas presented. Also known as analytical writing.",
     definitionSentences: [
-      { en: 'Writing that considers different sides of a topic, weighs the evidence, and reaches a reasoned conclusion.', vi: 'Lối viết xem xét các khía cạnh khác nhau của một chủ đề, cân nhắc bằng chứng và đi đến một kết luận có lập luận.' },
-      { en: 'It is also called analytical writing.', vi: 'Nó còn được gọi là lối viết phân tích.' },
+      { en: "Writing that presents a balanced argument，taking into consideration all aspects of a topic and drawing a conclusion based on the ideas presented.", vi: "Lối viết trình bày một lập luận cân bằng, xem xét tất cả các khía cạnh của một chủ đề và rút ra kết luận dựa trên những ý tưởng đã được trình bày." },
+      { en: "Also known as analytical writing.", vi: "Còn được gọi là lối viết phân tích." },
     ],
     example: 'Evaluative writing discusses both the strengths and the limitations of a study.',
     exampleVi: 'Lối viết đánh giá thảo luận cả điểm mạnh lẫn những hạn chế của một nghiên cứu.',
@@ -43,10 +44,11 @@ export const ACADEMIC_TERMS = [
   {
     id: 'descriptive-writing',
     term: 'descriptive writing',
-    vi: 'Lối viết miêu tả đặc điểm, cách hoạt động hoặc sự việc đã diễn ra, thường chưa đi sâu đánh giá.',
-    definition: 'Writing that gives a clear and detailed account of what something is like, how it works, or what happened.',
+    sourceHeading: "V descriptive writing",
+    vi: "Lối viết tạo ra một hình dung rõ ràng và chi tiết về đặc điểm của một sự vật/sự việc, cách thức một điều gì đó hoạt động, hoặc những gì đã được nói hay đã diễn ra.",
+    definition: "Writing that gives a clear and detailed impression of what something is like, how something works or what has been said or done.",
     definitionSentences: [
-      { en: 'Writing that gives a clear and detailed account of what something is like, how it works, or what happened.', vi: 'Lối viết trình bày rõ ràng và chi tiết một sự vật/sự việc có đặc điểm như thế nào, hoạt động ra sao hoặc điều gì đã xảy ra.' },
+      { en: "Writing that gives a clear and detailed impression of what something is like, how something works or what has been said or done.", vi: "Lối viết tạo ra một hình dung rõ ràng và chi tiết về đặc điểm của một sự vật/sự việc, cách thức một điều gì đó hoạt động, hoặc những gì đã được nói hay đã diễn ra." },
     ],
     example: 'Descriptive writing explains the research setting and describes the participants.',
     exampleVi: 'Lối viết miêu tả giải thích bối cảnh nghiên cứu và mô tả những người tham gia.',
@@ -55,10 +57,10 @@ export const ACADEMIC_TERMS = [
   {
     id: 'extended-writing',
     term: 'extended writing',
-    vi: 'Bài viết học thuật dài và có chiều sâu, thể hiện quan điểm, kiến thức và sử dụng bằng chứng để ủng hộ hoặc phản biện lý thuyết.',
-    definition: 'A substantial piece of academic writing in which students develop their views, show knowledge, and use evidence to support or challenge theories in detail.',
+    vi: "Trong bối cảnh học tập ở đại học, extended writing là phương thức để sinh viên bày tỏ quan điểm, thể hiện kiến thức và chứng minh khả năng sử dụng bằng chứng để bác bỏ hoặc ủng hộ các lý thuyết hiện có một cách chi tiết đáng kể.",
+    definition: "In the context of university study, extended writing is a means through which students can express views, display knowledge and demonstrate an ability to use evidence to refute or support existing theories in considerable detail.",
     definitionSentences: [
-      { en: 'A substantial piece of academic writing in which students develop their views, show knowledge, and use evidence to support or challenge theories in detail.', vi: 'Một bài viết học thuật có dung lượng đáng kể, trong đó sinh viên phát triển quan điểm, thể hiện kiến thức và sử dụng bằng chứng để ủng hộ hoặc phản biện các lý thuyết một cách chi tiết.' },
+      { en: "In the context of university study, extended writing is a means through which students can express views, display knowledge and demonstrate an ability to use evidence to refute or support existing theories in considerable detail.", vi: "Trong bối cảnh học tập ở đại học, extended writing là phương thức để sinh viên bày tỏ quan điểm, thể hiện kiến thức và chứng minh khả năng sử dụng bằng chứng để bác bỏ hoặc ủng hộ các lý thuyết hiện có một cách chi tiết đáng kể." },
     ],
     example: 'The assignment requires extended writing supported by academic evidence.',
     exampleVi: 'Bài tập yêu cầu một bài viết học thuật dài, có bằng chứng học thuật hỗ trợ.',
@@ -67,10 +69,10 @@ export const ACADEMIC_TERMS = [
   {
     id: 'dissertation',
     term: 'dissertation',
-    vi: 'Luận văn hoặc công trình nghiên cứu học thuật về một chủ đề cụ thể, thường được nộp để hoàn thành chương trình đại học.',
-    definition: 'A detailed and formal piece of academic writing on a specific subject, usually submitted as part of a university degree.',
+    vi: "Một bài viết chi tiết, trang trọng về một chủ đề cụ thể, thường được nộp nhằm mục đích đạt được một văn bằng đại học.",
+    definition: "A detailed, formal piece of writing ona specific subject normally submitted for the purposes of gaining a university degree.",
     definitionSentences: [
-      { en: 'A detailed and formal piece of academic writing on a specific subject, usually submitted as part of a university degree.', vi: 'Một công trình viết học thuật chi tiết và trang trọng về một chủ đề cụ thể, thường được nộp như một phần yêu cầu của chương trình cấp bằng đại học.' },
+      { en: "A detailed, formal piece of writing ona specific subject normally submitted for the purposes of gaining a university degree.", vi: "Một bài viết chi tiết, trang trọng về một chủ đề cụ thể, thường được nộp nhằm mục đích đạt được một văn bằng đại học." },
     ],
     example: 'She is writing a dissertation on technology-assisted language learning.',
     exampleVi: 'Cô ấy đang viết luận văn về việc học ngôn ngữ có sự hỗ trợ của công nghệ.',
@@ -79,10 +81,10 @@ export const ACADEMIC_TERMS = [
   {
     id: 'paraphrase',
     term: 'paraphrase',
-    vi: 'Diễn đạt lại ý của người khác bằng lời của mình, giữ nguyên ý nghĩa và ghi nhận nguồn.',
-    definition: 'To express another writer’s or speaker’s idea in your own words while keeping the original meaning and acknowledging the source.',
+    vi: "Một phiên bản được viết lại từ ý tưởng của một tác giả hoặc người nói, thường liên quan đến một luận điểm cụ thể mà tác giả đã nêu, đồng thời có ghi nhận nguồn.",
+    definition: "A rewritten version of a writer's or speaker's idea, usually relating to a specific point that the writer has made, with an acknowledgement of the source.",
     definitionSentences: [
-      { en: 'To express another writer’s or speaker’s idea in your own words while keeping the original meaning and acknowledging the source.', vi: 'Diễn đạt ý tưởng của một tác giả hoặc người nói khác bằng lời của chính bạn, đồng thời giữ nguyên ý nghĩa ban đầu và ghi nhận nguồn.' },
+      { en: "A rewritten version of a writer's or speaker's idea, usually relating to a specific point that the writer has made, with an acknowledgement of the source.", vi: "Một phiên bản được viết lại từ ý tưởng của một tác giả hoặc người nói, thường liên quan đến một luận điểm cụ thể mà tác giả đã nêu, đồng thời có ghi nhận nguồn." },
     ],
     example: 'You should paraphrase the source carefully and cite the author.',
     exampleVi: 'Bạn nên diễn đạt lại nguồn tài liệu một cách cẩn thận và trích dẫn tác giả.',
@@ -91,11 +93,12 @@ export const ACADEMIC_TERMS = [
   {
     id: 'plagiarism',
     term: 'plagiarism',
-    vi: 'Đạo văn: sử dụng lời văn hoặc ý tưởng của người khác như thể đó là của mình mà không ghi rõ nguồn.',
-    definition: 'Using another person’s words or ideas and presenting them as your own without clear acknowledgement. Even short phrases can be involved.',
+    vi: "Việc sao chép các phần nội dung của một tác giả khác và nhận là của mình, dù đó là những đoạn văn dài hay những dòng/cụm từ ngắn. Đây là hành vi không thể chấp nhận trong viết học thuật. Bất kỳ sự sao chép nào từ công trình của tác giả khác đều phải được ghi nhận nguồn một cách rõ ràng.",
+    definition: "Reproducing sections of another writer's material and claiming it as your own, whether in the form of long chunks of text or short lines or phrases. This practice is unacceptable in academic writing. Any reproduction of another writer's work has to be clearly acknowledged.",
     definitionSentences: [
-      { en: 'Using another person’s words or ideas and presenting them as your own without clear acknowledgement.', vi: 'Sử dụng lời văn hoặc ý tưởng của người khác và trình bày chúng như thể là của mình mà không ghi nhận nguồn một cách rõ ràng.' },
-      { en: 'Even short phrases can be involved.', vi: 'Ngay cả những cụm từ ngắn cũng có thể cấu thành hành vi này.' },
+      { en: "Reproducing sections of another writer's material and claiming it as your own, whether in the form of long chunks of text or short lines or phrases.", vi: "Việc sao chép các phần nội dung của một tác giả khác và nhận là của mình, dù đó là những đoạn văn dài hay những dòng/cụm từ ngắn." },
+      { en: "This practice is unacceptable in academic writing.", vi: "Đây là hành vi không thể chấp nhận trong viết học thuật." },
+      { en: "Any reproduction of another writer's work has to be clearly acknowledged.", vi: "Bất kỳ sự sao chép nào từ công trình của tác giả khác đều phải được ghi nhận nguồn một cách rõ ràng." },
     ],
     example: 'Copying a paragraph without acknowledgement is plagiarism.',
     exampleVi: 'Sao chép một đoạn văn mà không ghi nhận nguồn là hành vi đạo văn.',
@@ -104,11 +107,13 @@ export const ACADEMIC_TERMS = [
   {
     id: 'referencing',
     term: 'referencing',
-    vi: 'Việc ghi nhận nguồn theo một hệ thống học thuật, gồm trích dẫn trong bài và danh mục tài liệu tham khảo đầy đủ.',
-    definition: 'The process of acknowledging sources in an accepted academic style, such as APA. It usually includes citations in the text and full details in a reference list.',
+    vi: "Việc ghi nhận các trích dẫn của những tác giả khác theo cách được chấp nhận về mặt học thuật, chẳng hạn sử dụng chuẩn APA. Việc này bao gồm ghi nhận nguồn trong nội dung bài viết và một mục tài liệu tham khảo đầy đủ ở cuối bài. Có nhiều hệ thống trích dẫn khác nhau. Hệ thống được sử dụng có thể phụ thuộc vào địa điểm của cơ sở đào tạo hoặc các ngành học trong cơ sở đó.",
+    definition: "Acknowledging the quotations of other writers in a way that is academically acceptable, for example, using the APA style. This involves acknowledgement within the text and a full bibliographical reference at the end. There are a number of different referencing systems. The system used may depend on the location of the institution, or on the disciplines within that institution.",
     definitionSentences: [
-      { en: 'The process of acknowledging sources in an accepted academic style, such as APA.', vi: 'Quá trình ghi nhận các nguồn tài liệu theo một chuẩn học thuật được chấp nhận, chẳng hạn như APA.' },
-      { en: 'It usually includes citations in the text and full details in a reference list.', vi: 'Quá trình này thường bao gồm trích dẫn trong nội dung bài viết và thông tin đầy đủ trong danh mục tài liệu tham khảo.' },
+      { en: "Acknowledging the quotations of other writers in a way that is academically acceptable, for example, using the APA style.", vi: "Việc ghi nhận các trích dẫn của những tác giả khác theo cách được chấp nhận về mặt học thuật, chẳng hạn sử dụng chuẩn APA." },
+      { en: "This involves acknowledgement within the text and a full bibliographical reference at the end.", vi: "Việc này bao gồm ghi nhận nguồn trong nội dung bài viết và một mục tài liệu tham khảo đầy đủ ở cuối bài." },
+      { en: "There are a number of different referencing systems.", vi: "Có nhiều hệ thống trích dẫn khác nhau." },
+      { en: "The system used may depend on the location of the institution, or on the disciplines within that institution.", vi: "Hệ thống được sử dụng có thể phụ thuộc vào địa điểm của cơ sở đào tạo hoặc các ngành học trong cơ sở đó." },
     ],
     example: 'Use APA referencing consistently throughout your dissertation.',
     exampleVi: 'Hãy sử dụng cách ghi tài liệu tham khảo theo APA một cách nhất quán trong toàn bộ luận văn.',
@@ -117,10 +122,10 @@ export const ACADEMIC_TERMS = [
   {
     id: 'tutorial',
     term: 'tutorial',
-    vi: 'Buổi trao đổi giữa sinh viên và giảng viên/người hướng dẫn để nhận hỗ trợ và hướng dẫn học tập.',
-    definition: 'A meeting, often one-to-one or in a small group, between a student and a tutor who provides academic guidance and support.',
+    vi: "Thông thường là một buổi gặp riêng giữa sinh viên và một người hướng dẫn (giáo viên hoặc giảng viên) được phân công để giúp đỡ và hỗ trợ sinh viên.",
+    definition: "Usually a private meeting between a student and a tutor （a teacher or lecturer） who has been assigned to provide her/him with help and support.",
     definitionSentences: [
-      { en: 'A meeting, often one-to-one or in a small group, between a student and a tutor who provides academic guidance and support.', vi: 'Một buổi gặp, thường là giữa một sinh viên với một gia sư/giảng viên hoặc trong một nhóm nhỏ, trong đó người hướng dẫn cung cấp sự chỉ dẫn và hỗ trợ học thuật.' },
+      { en: "Usually a private meeting between a student and a tutor （a teacher or lecturer） who has been assigned to provide her/him with help and support.", vi: "Thông thường là một buổi gặp riêng giữa sinh viên và một người hướng dẫn (giáo viên hoặc giảng viên) được phân công để giúp đỡ và hỗ trợ sinh viên." },
     ],
     example: 'I discussed my research question with my supervisor during a tutorial.',
     exampleVi: 'Tôi đã thảo luận câu hỏi nghiên cứu với người hướng dẫn trong một buổi trao đổi học thuật.',
@@ -162,11 +167,11 @@ export const TRACK_2_PART_3 = [
 ];
 
 export const SPRINT_DAYS = [
-  { day: 1, title: 'Abstract & Cite', subtitle: 'Học thuộc hai định nghĩa đầu tiên', minutes: 45, termIds: ['abstract', 'cite'], tasks: ['Nghe chậm từng câu trong Track 1 ít nhất hai lượt.', 'Đọc nghĩa tiếng Việt và giải thích được từng câu tiếng Anh.', 'Che phần tiếng Anh và gõ lại nguyên văn định nghĩa + ví dụ của hai từ.', 'Làm quiz Definition → Word đạt ít nhất 80%.'] },
-  { day: 2, title: 'Two types of writing', subtitle: 'Evaluative & Descriptive Writing', minutes: 50, termIds: ['evaluative-writing', 'descriptive-writing'], tasks: ['Nghe và nhắc lại nguyên văn từng câu định nghĩa.', 'Phân tích nghĩa từng cụm: different sides, weighs the evidence, reasoned conclusion.', 'Gõ lại nguyên văn hai định nghĩa và hai ví dụ.', 'Phân biệt hai kiểu viết mà không nhìn ghi chú.'] },
-  { day: 3, title: 'Extended Writing & Dissertation', subtitle: 'Academic writing at university', minutes: 50, termIds: ['extended-writing', 'dissertation'], tasks: ['Nghe cả định nghĩa và ví dụ ở tốc độ chậm.', 'Học thuộc các cụm: substantial piece, develop their views, support or challenge theories.', 'Gõ lại nguyên văn hai định nghĩa và ví dụ.', 'Làm quiz Definition → Word đạt ít nhất 80%.'] },
-  { day: 4, title: 'Paraphrase & Plagiarism', subtitle: 'Academic integrity', minutes: 50, termIds: ['paraphrase', 'plagiarism'], tasks: ['Nghe và shadowing từng câu, chú ý while keeping và without clear acknowledgement.', 'Hiểu sự khác nhau giữa giữ nguyên ý và lấy ý của người khác làm của mình.', 'Gõ lại nguyên văn định nghĩa và ví dụ của hai thuật ngữ.', 'Làm bài phân biệt Paraphrase vs Plagiarism.'] },
-  { day: 5, title: 'Referencing & Tutorial', subtitle: 'Sources and academic support', minutes: 50, termIds: ['referencing', 'tutorial'], tasks: ['Nghe từng câu và nhắc lại không nhìn văn bản.', 'Học các cụm: accepted academic style, full details, one-to-one, academic guidance.', 'Gõ lại nguyên văn định nghĩa và ví dụ.', 'Ôn lại 10 thuật ngữ qua Track 2 Part 1.'] },
+  { day: 1, title: 'Abstract & Cite', subtitle: 'Học thuộc hai định nghĩa đầu tiên', minutes: 45, termIds: ['abstract', 'cite'], tasks: ['Nghe chậm từng câu trong Track 1 ít nhất hai lượt.', 'Đọc nghĩa tiếng Việt và giải thích được từng câu tiếng Anh.', 'Che phần tiếng Anh và gõ lại nguyên văn toàn bộ định nghĩa của hai từ.', 'Làm quiz Definition → Word đạt ít nhất 80%.'] },
+  { day: 2, title: 'Two types of writing', subtitle: 'Evaluative & Descriptive Writing', minutes: 50, termIds: ['evaluative-writing', 'descriptive-writing'], tasks: ['Nghe và nhắc lại nguyên văn từng câu định nghĩa.', 'Phân tích nghĩa: balanced argument, all aspects, drawing a conclusion; clear and detailed impression.', 'Gõ lại nguyên văn hai định nghĩa.', 'Phân biệt hai kiểu viết mà không nhìn ghi chú.'] },
+  { day: 3, title: 'Extended Writing & Dissertation', subtitle: 'Academic writing at university', minutes: 50, termIds: ['extended-writing', 'dissertation'], tasks: ['Nghe cả hai định nghĩa ở tốc độ chậm.', 'Học các cụm: in the context of university study, refute or support existing theories, purposes of gaining a university degree.', 'Gõ lại nguyên văn hai định nghĩa.', 'Làm quiz Definition → Word đạt ít nhất 80%.'] },
+  { day: 4, title: 'Paraphrase & Plagiarism', subtitle: 'Academic integrity', minutes: 50, termIds: ['paraphrase', 'plagiarism'], tasks: ['Nghe và shadowing từng câu, chú ý rewritten version, specific point và clearly acknowledged.', 'Hiểu sự khác nhau giữa viết lại ý có ghi nguồn và sao chép nội dung rồi nhận là của mình.', 'Gõ lại nguyên văn toàn bộ định nghĩa của hai thuật ngữ.', 'Làm bài phân biệt Paraphrase vs Plagiarism.'] },
+  { day: 5, title: 'Referencing & Tutorial', subtitle: 'Sources and academic support', minutes: 50, termIds: ['referencing', 'tutorial'], tasks: ['Nghe từng câu và nhắc lại không nhìn văn bản.', 'Học các cụm: academically acceptable, bibliographical reference, private meeting, help and support.', 'Gõ lại nguyên văn toàn bộ định nghĩa của hai thuật ngữ.', 'Ôn lại 10 thuật ngữ qua Track 2 Part 1.'] },
   { day: 6, title: 'Cumulative Recall', subtitle: 'Definition → Word · Word → Meaning', minutes: 55, termIds: ACADEMIC_TERMS.map((t) => t.id), tasks: ['Nghe Track 2 Part 1 và tự nói thuật ngữ trước khi nghe đáp án.', 'Trả lời đủ 10 câu Definition → Word không nhìn gợi ý.', 'Chọn 3 định nghĩa yếu nhất và gõ lại nguyên văn từng câu.', 'Nghe lại 3 cặp phân biệt ở Track 2 Part 3.'] },
-  { day: 7, title: 'Final Verbatim Test', subtitle: 'Memorise · Understand · Retrieve', minutes: 60, termIds: ACADEMIC_TERMS.map((t) => t.id), tasks: ['Làm bài kiểm tra 10 câu Definition → Word không xem tài liệu.', 'Gõ lại định nghĩa tiếng Anh của cả 10 thuật ngữ.', 'Dịch/giải thích được nội dung tiếng Việt của từng định nghĩa và ví dụ.', 'Đạt ít nhất 80%; đánh dấu từ yếu để tiếp tục FSRS sau tuần cấp tốc.'] },
+  { day: 7, title: 'Final Verbatim Test', subtitle: 'Memorise · Understand · Retrieve', minutes: 60, termIds: ACADEMIC_TERMS.map((t) => t.id), tasks: ['Làm bài kiểm tra 10 câu Definition → Word không xem tài liệu.', 'Gõ lại định nghĩa tiếng Anh của cả 10 thuật ngữ.', 'Dịch/giải thích được nội dung tiếng Việt của từng định nghĩa.', 'Đạt ít nhất 80%; đánh dấu từ yếu để tiếp tục FSRS sau tuần cấp tốc.'] },
 ];
