@@ -5,6 +5,7 @@ import { Flashcards, VocabList } from '../components/Vocab.jsx';
 import { Listening, Reading } from '../components/Practice.jsx';
 import ExerciseSection from '../components/Exercise.jsx';
 import Speaking from '../components/Speaking.jsx';
+import TermQuiz from '../components/TermQuiz.jsx';
 import NotesPanel from '../components/NotesPanel.jsx';
 import { Rich } from '../lib/text.jsx';
 import { saveProgress, useStore } from '../lib/store';
@@ -12,7 +13,7 @@ import { unitProgress } from '../lib/progress';
 import { UnitProgress } from '../components/Progress.jsx';
 
 // Which progress part each tab feeds, to show a ✓ on finished tabs.
-const TAB_PART = { flash: 'flash', reading: 'reading', listening: 'listening', exercises: 'exercises', speaking: 'speaking', theory: 'theory' };
+const TAB_PART = { quiz: 'quiz', flash: 'flash', reading: 'reading', listening: 'listening', exercises: 'exercises', speaking: 'speaking', theory: 'theory' };
 
 const VOCAB_TABS = [
   ['words', '📚 Từ vựng'],
@@ -21,6 +22,12 @@ const VOCAB_TABS = [
   ['listening', '🎧 Nghe'],
   ['exercises', '✏️ Bài tập'],
   ['speaking', '🗣️ Luyện nói'],
+];
+const TERM_TABS = [
+  ['words', '📚 Thuật ngữ'],
+  ['flash', '🃏 Flashcard'],
+  ['quiz', '🎯 Trắc nghiệm'],
+  ['exercises', '✏️ Bài tập'],
 ];
 const GRAMMAR_TABS = [
   ['theory', '📐 Lý thuyết'],
@@ -35,7 +42,8 @@ export default function UnitPage() {
 function Unit({ id }) {
   const meta = findUnit(id);
   const unit = meta?.content;
-  const tabs = meta?.kind === 'grammar' ? GRAMMAR_TABS : VOCAB_TABS;
+  const tabs = meta?.kind === 'grammar' ? GRAMMAR_TABS : meta?.kind === 'term' ? TERM_TABS : VOCAB_TABS;
+  const term = meta?.kind === 'term';
   const [tab, setTab] = useState(tabs[0][0]);
   const state = useStore((s) => s);
   const p = unit ? unitProgress(meta, state) : null;
@@ -54,10 +62,12 @@ function Unit({ id }) {
   return (
     <div className="with-notes">
       <div>
-        <Link to={meta.kind === 'grammar' ? '/grammar' : '/'} className="small">← {meta.kind === 'grammar' ? 'Ngữ pháp' : 'Trang chủ'}</Link>
+        <Link to={term ? '/terms' : meta.kind === 'grammar' ? '/grammar' : '/'} className="small">
+          ← {term ? 'Thuật ngữ' : meta.kind === 'grammar' ? 'Ngữ pháp' : 'Trang chủ'}
+        </Link>
         <div className="row" style={{ margin: '6px 0 2px' }}>
           <span className={'badge ' + (meta.kind === 'grammar' ? 'g' : 'v')}>
-            Unit {meta.no} · {meta.kind === 'grammar' ? 'Grammar' : 'Vocabulary'}
+            {term ? `Chương ${meta.no} · Thuật ngữ Ngôn ngữ học` : `Unit ${meta.no} · ${meta.kind === 'grammar' ? 'Grammar' : 'Vocabulary'}`}
           </span>
         </div>
         <h1>{unit.title}</h1>
@@ -73,6 +83,7 @@ function Unit({ id }) {
         </div>
         {tab === 'words' && <VocabList unit={unit} />}
         {tab === 'flash' && <Flashcards unit={unit} />}
+        {tab === 'quiz' && <TermQuiz unit={unit} />}
         {tab === 'reading' && <Reading unit={unit} />}
         {tab === 'listening' && <Listening unit={unit} />}
         {tab === 'speaking' && <Speaking unit={unit} />}

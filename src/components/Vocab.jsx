@@ -12,6 +12,7 @@ export const GROUPS = {
   phrase: 'Cụm từ & collocation',
   wordform: 'Word formation',
   pattern: 'Word patterns',
+  term: 'Thuật ngữ chuyên ngành',
 };
 
 export const vocabCardId = (unitId, w) => `v:${unitId}:${w}`;
@@ -35,13 +36,17 @@ export function WordDetail({ v, show = {} }) {
   const on = (k) => show[k] !== false;
   const rows = [
     on('vi') && v.vi && ['Nghĩa tiếng Việt', v.vi],
+    on('def') && v.viDef && ['Định nghĩa tiếng Việt', v.viDef],
     on('en') && v.en && ['Nghĩa tiếng Anh', v.en],
+    on('zh') && v.zh && ['Tiếng Trung trong sách', v.zh],
+    on('zh') && v.zhDef && ['Định nghĩa tiếng Trung', v.zhDef],
     on('cmp') && v.cmp && ['Phân biệt (dễ nhầm)', v.cmp],
     on('fam') && v.fam?.length > 0 && ['Từ mở rộng (word family)', v.fam.join(' · ')],
     on('syn') && v.syn?.length > 0 && ['Đồng nghĩa', v.syn.join(', ')],
     on('ant') && v.ant?.length > 0 && ['Trái nghĩa', v.ant.join(', ')],
     on('col') && v.col?.length > 0 && ['Collocations', v.col.join(' · ')],
     on('ex') && v.ex?.length > 0 && ['Ví dụ', v.ex],
+    v.page && ['Trang trong sách', v.page],
   ].filter(Boolean);
   return (
     <dl style={{ margin: 0 }}>
@@ -68,7 +73,7 @@ export function VocabList({ unit }) {
   const [q, setQ] = useState('');
   const cards = useStore((s) => s.cards);
   const groups = Object.keys(GROUPS).filter((g) => unit.vocab.some((v) => v.g === g));
-  const match = (v) => !q || (v.w + ' ' + v.vi).toLowerCase().includes(q.toLowerCase());
+  const match = (v) => !q || [v.w, v.vi, v.zh].join(' ').toLowerCase().includes(q.toLowerCase());
 
   return (
     <div className="stack">
@@ -95,8 +100,8 @@ export function VocabList({ unit }) {
               return (
                 <div className="vocab-item" key={v.w}>
                   <div className="vocab-head" onClick={() => setOpen(open === v.w ? null : v.w)}>
-                    <span className="vocab-word">{v.w}</span>
-                    <span className="badge">{v.pos}</span>
+                    <span className="vocab-word">{v.key && <span title="Thuật ngữ trọng tâm cho đề thi">⭐ </span>}{v.w}</span>
+                    {v.zh ? <span className="badge">{v.zh}</span> : <span className="badge">{v.pos}</span>}
                     <span className="ipa">{v.ipa}</span>
                     <SpeakBtn text={v.w} />
                     <span className="muted">{v.vi}</span>
@@ -132,7 +137,9 @@ export function VocabList({ unit }) {
 
 const TOGGLES = [
   ['vi', 'Nghĩa Việt'],
+  ['def', 'Định nghĩa Việt', (v) => v.viDef],
   ['en', 'Nghĩa Anh'],
+  ['zh', 'Tiếng Trung', (v) => v.zh],
   ['fam', 'Từ mở rộng'],
   ['syn', 'Đồng nghĩa'],
   ['ant', 'Trái nghĩa'],
@@ -142,7 +149,9 @@ const TOGGLES = [
 
 export function Flashcards({ unit }) {
   const [groups, setGroups] = useState(() => new Set(Object.keys(GROUPS)));
-  const [show, setShow] = useState({ vi: true, en: true, fam: true, syn: true, ant: true, col: true, ex: true });
+  const [show, setShow] = useState({ vi: true, def: true, en: true, zh: true, fam: true, syn: true, ant: true, col: true, ex: true });
+  const toggles = TOGGLES.filter(([, , has]) => !has || unit.vocab.some(has));
+  const hasZh = unit.vocab.some((x) => x.zh);
   const [front, setFront] = useState('en'); // 'en' = word on the front, 'vi' = Vietnamese meaning on the front
   const [order, setOrder] = useState(0); // bump to reshuffle
   const posKey = `${unit.id}:flash`;
@@ -215,7 +224,7 @@ export function Flashcards({ unit }) {
         </div>
         <div className="row small">
           <strong>Hiện ở mặt sau:</strong>
-          {TOGGLES.map(([k, label]) => (
+          {toggles.map(([k, label]) => (
             <span key={k} className={'chip' + (show[k] ? ' on' : '')} onClick={() => setShow((s) => ({ ...s, [k]: !s[k] }))}>
               {show[k] ? '👁' : '🙈'} {label}
             </span>
@@ -225,6 +234,7 @@ export function Flashcards({ unit }) {
           <strong>Mặt trước:</strong>
           <span className={'chip' + (front === 'en' ? ' on' : '')} onClick={() => setFront('en')}>Từ tiếng Anh</span>
           <span className={'chip' + (front === 'vi' ? ' on' : '')} onClick={() => setFront('vi')}>Nghĩa tiếng Việt</span>
+          {hasZh && <span className={'chip' + (front === 'zh' ? ' on' : '')} onClick={() => setFront('zh')}>Tiếng Trung</span>}
           <span className="spacer" />
           <button className="btn small" onClick={() => { setOrder((o) => o + 1); setI(0); setFlipped(false); }}>🔀 Trộn</button>
         </div>
@@ -256,13 +266,18 @@ export function Flashcards({ unit }) {
                 {front === 'en' ? (
                   <>
                     <div className="flash-big">{v.w}</div>
-                    <div className="ipa">{v.ipa} · {v.pos}</div>
+                    <div className="ipa">{v.zh ? (v.key ? '⭐ Thuật ngữ trọng tâm' : 'Thuật ngữ') : `${v.ipa} · ${v.pos}`}</div>
                     <div style={{ marginTop: 10 }}><SpeakBtn text={v.w} /></div>
+                  </>
+                ) : front === 'zh' ? (
+                  <>
+                    <div className="flash-big" style={{ fontSize: '1.7rem' }}>{v.zh}</div>
+                    <div className="muted small">{v.zhDef}</div>
                   </>
                 ) : (
                   <>
                     <div className="flash-big" style={{ fontSize: '1.5rem' }}>{v.vi}</div>
-                    <div className="muted">{v.pos}</div>
+                    <div className="muted">{v.viDef || v.pos}</div>
                   </>
                 )}
                 <div className="muted small" style={{ marginTop: 20 }}>Chạm hoặc nhấn Space để lật</div>

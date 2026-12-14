@@ -4,6 +4,7 @@ import { dueCards } from './lib/srs';
 import Home from './pages/Home.jsx';
 import UnitPage from './pages/UnitPage.jsx';
 import GrammarList from './pages/GrammarList.jsx';
+import Terms from './pages/Terms.jsx';
 import Notebook from './pages/Notebook.jsx';
 import Review from './pages/Review.jsx';
 import Errors from './pages/Errors.jsx';
@@ -14,6 +15,7 @@ import AcademicWritingSprint from './pages/AcademicWritingSprint.jsx';
 const NAV = [
   { to: '/', icon: '🏠', label: 'Trang chủ', end: true },
   { to: '/grammar', icon: '📐', label: 'Ngữ pháp' },
+  { to: '/terms', icon: '🧠', label: 'Thuật ngữ' },
   { to: '/review', icon: '🔁', label: 'Ôn tập', due: true },
   { to: '/academic-writing', icon: '📘', label: '7-Day Sprint' },
   { to: '/notebook', icon: '📒', label: 'Sổ tay' },
@@ -53,6 +55,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/unit/:id" element={<UnitPage />} />
           <Route path="/grammar" element={<GrammarList />} />
+          <Route path="/terms" element={<Terms />} />
           <Route path="/review" element={<Review />} />
           <Route path="/academic-writing" element={<AcademicWritingSprint />} />
           <Route path="/notebook" element={<Notebook />} />

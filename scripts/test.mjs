@@ -70,4 +70,22 @@ for (const s of sessions.filter((s) => !s.now && s.start.getDate() !== now.getDa
   assert.equal(s.start.getHours(), wk ? 9 : 21, 'later sessions use the habit hour');
 }
 assert.ok(sessions.every((s) => s.recall > 0 && s.recall <= 1));
+
+// ---- terminology units ----
+const { termBooks } = await import('../src/data/index.js');
+for (const tu of termBooks.flatMap((b) => b.units)) {
+  const c = tu.content;
+  const words = c.vocab.map((v) => v.w);
+  assert.equal(new Set(words).size, words.length, `${tu.id}: headwords unique`);
+  for (const v of c.vocab) assert.ok(v.vi && v.zh && v.en && v.viDef, `${tu.id}: ${v.w} has vi/zh/en/viDef`);
+  for (const s of c.exercises)
+    for (const it of s.items) {
+      if (it.t === 'gap') assert.equal(it.q.split('___').length, 2, `${tu.id}: one blank in "${it.q}"`);
+      if (it.t === 'mcq') assert.ok(it.a >= 0 && it.a < it.o.length, `${tu.id}: mcq answer index`);
+      if (it.t === 'match') assert.equal(new Set(it.pairs.map((p) => p[1])).size, it.pairs.length, `${tu.id}: match answers unique`);
+    }
+  const tp = unitProgress(tu, { cards: {}, progress: { [`${tu.id}:quiz`]: { done: true, best: 0.9, score: 9, total: 10 } }, speaking: {}, activity: {} });
+  assert.equal(tp.parts.find((x) => x.key === 'quiz').n, 1, 'quiz >= 80% counts as done');
+  console.log(`${tu.id}: ${c.vocab.length} terms, ${c.exercises.length} exercise sections`);
+}
 console.log('All checks passed');

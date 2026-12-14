@@ -28,6 +28,15 @@ export function unitProgress(meta, state) {
       { key: 'exercises', label: 'Bài tập', n: exDone, of: u.exercises.length },
       { key: 'speaking', label: 'Nói', n: u.speaking.filter((_, i) => state.speaking?.[`${id}:${i}`]?.length).length, of: u.speaking.length },
     ];
+  } else if (meta.kind === 'term') {
+    const learned = u.vocab.filter((v) => state.cards?.[vocabCardId(id, v.w)]?.card?.reps > 0).length;
+    const quiz = pr[`${id}:quiz`];
+    parts = [
+      { key: 'flash', label: 'Flashcard', n: learned, of: u.vocab.length },
+      // The quiz counts as done once a full round scored at least 80%.
+      { key: 'quiz', label: 'Trắc nghiệm', n: quiz?.best >= 0.8 ? 1 : 0, of: 1 },
+      { key: 'exercises', label: 'Bài tập', n: exDone, of: u.exercises.length },
+    ];
   } else {
     parts = [
       { key: 'theory', label: 'Lý thuyết', n: done(pr[`${id}:theory`]) ? 1 : 0, of: 1 },
@@ -49,7 +58,7 @@ export function bookProgress(book, state) {
   let words = 0;
   let learned = 0;
   for (const { meta } of units) {
-    if (meta.kind !== 'vocab') continue;
+    if (meta.kind !== 'vocab' && meta.kind !== 'term') continue;
     words += meta.content.vocab.length;
     learned += meta.content.vocab.filter((v) => state.cards?.[vocabCardId(meta.id, v.w)]?.card?.reps > 0).length;
   }

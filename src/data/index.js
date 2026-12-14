@@ -53,6 +53,8 @@ import b2g09 from './b2/g09.js';
 import b2u10 from './b2/u10.js';
 import b2g11 from './b2/g11.js';
 import b2u12 from './b2/u12.js';
+import lingC01 from './ling/ch01.js';
+import lingC02 from './ling/ch02.js';
 
 const b1Units = [
   [1, 'g', 'Present simple, present continuous, stative verbs'],
@@ -152,5 +154,17 @@ export const books = [
   { id: 'c1', title: 'Destination C1 & C2', units: [], soon: true },
 ];
 
-export const allUnits = books.flatMap((b) => b.units);
+// Specialist terminology (linguistics course), kept apart from the Destination books.
+export const termBooks = [
+  {
+    id: 'ling',
+    title: 'Thuật ngữ Ngôn ngữ học',
+    units: [
+      { id: 'ling-c01', no: 1, kind: 'term', title: lingC01.titleVi, content: lingC01 },
+      { id: 'ling-c02', no: 2, kind: 'term', title: lingC02.titleVi, content: lingC02 },
+    ],
+  },
+];
+
+export const allUnits = [...books, ...termBooks].flatMap((b) => b.units);
 export const findUnit = (id) => allUnits.find((u) => u.id === id);
