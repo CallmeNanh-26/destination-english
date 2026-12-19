@@ -88,4 +88,41 @@ for (const tu of termBooks.flatMap((b) => b.units)) {
   assert.equal(tp.parts.find((x) => x.key === 'quiz').n, 1, 'quiz >= 80% counts as done');
   console.log(`${tu.id}: ${c.vocab.length} terms, ${c.exercises.length} exercise sections`);
 }
+
+// ---- drills ----
+const D = await import('../src/lib/drills.js');
+const { ACADEMIC_TERMS } = await import('../src/data/academicWriting.js');
+const { ACADEMIC_DRILLS } = await import('../src/data/academicDrills.js');
+assert.ok(D.sameText('overview ofa journal', 'Overview of a journal.'), 'scan typos and punctuation do not count');
+assert.equal(D.diffWords('a b c d', 'a c d').accuracy, 0.75);
+assert.equal(D.findForm('look after', 'She looked after him.'), 'looked after');
+assert.equal(D.findForm('carry out', 'It was carried out.'), 'carried out');
+assert.equal(D.findForm('art', 'We start now.'), null);
+for (const t of ACADEMIC_TERMS) {
+  const x = ACADEMIC_DRILLS[t.id];
+  const def = D.tidy(t.definition).toLowerCase();
+  for (const [en] of x.phrases) assert.ok(def.includes(en), `${t.id}: phrase "${en}" is in the definition`);
+  for (const [i, right] of x.swaps) assert.ok(D.tidy(t.definitionSentences[i].en).split(' ').some((w) => D.bare(w) === right), `${t.id}: "${right}" in sentence ${i}`);
+  for (const [q] of x.usage) assert.equal(q.split('___').length, 2);
+}
+const checkQuestion = (q) => {
+  assert.ok(q.prompt && q.ref && q.label, JSON.stringify(q));
+  if (q.kind === 'mcq') assert.ok(new Set(q.options).size === 4 && q.options[q.answer], JSON.stringify(q));
+  if (q.kind === 'order') assert.ok(D.sameText([...q.pieces].sort().join(' ').split(' ').sort().join(' '), q.answer.split(' ').sort().join(' ')) && q.pieces.length >= 3, q.answer);
+  if (q.kind === 'cloze') assert.ok(q.tokens.some((t) => t.blank));
+  if (q.kind === 'spot') assert.ok(q.at >= 0 && D.bare(q.tokens[q.at]) !== q.right);
+  if (q.kind === 'type') assert.ok(q.accept[0]);
+};
+const sprintQs = D.sprintCandidates(ACADEMIC_TERMS, ACADEMIC_TERMS, ACADEMIC_DRILLS, D.SPRINT_TAGS.map(([k]) => k));
+sprintQs.forEach(checkQuestion);
+const { allUnits } = await import('../src/data/index.js');
+const everyWord = allUnits.flatMap((u) => (u.content?.vocab || []).map((v) => ({ key: `${u.id}|${v.w}`, word: v })));
+const sample = everyWord.filter((_, i) => i % 5 === 0);
+const wordQs = D.wordCandidates(sample, everyWord.map((x) => x.word), D.WORD_TAGS.map(([k]) => k));
+wordQs.forEach(checkQuestion);
+assert.equal(new Set(D.balanced(wordQs, 20).map((q) => q.ref)).size, 20, 'every word gets a turn before repeats');
+// A word saved without any details still gets an exercise.
+assert.equal(D.wordCandidates([{ key: 'n:x', word: { w: 'x-ray' } }], [], D.WORD_TAGS.map(([k]) => k)).length, 1);
+const gaps = wordQs.filter((q) => q.tag === 'gap').length;
+console.log(`drills: ${sprintQs.length} sprint questions; ${wordQs.length} for ${sample.length} words (${gaps} gaps)`);
 console.log('All checks passed');

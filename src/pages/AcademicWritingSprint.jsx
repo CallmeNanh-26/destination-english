@@ -1,9 +1,18 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ACADEMIC_TERMS, ACADEMIC_TERM_BY_ID, SPRINT_DAYS, TRACK_2_PART_1, TRACK_2_PART_3 } from '../data/academicWriting.js';
 import { useStore, update } from '../lib/store.js';
 import { addCard, dueCards } from '../lib/srs.js';
 import { speak } from '../lib/speech.js';
+import { tidy } from '../lib/drills.js';
+import { MemoryLadder, SprintApply, SprintDrills, TermPicker } from '../components/SprintPractice.jsx';
+
+const TABS = [
+  ['learn', '📖 Bài học'],
+  ['memory', '🧠 Học thuộc'],
+  ['drills', '🎯 Bài tập'],
+  ['apply', '✍️ Dịch câu'],
+];
 
 const START = new Date(2026, 11, 11);
 const keyForDay = (day) => `aw7:day:${day}`;
@@ -19,7 +28,8 @@ const dateLabel = (index) => {
   return d.toLocaleDateString('vi-VN', { weekday: 'short', day: '2-digit', month: '2-digit' });
 };
 const emptyProgress = { checks: [], score: null, answers: {}, exact: {} };
-const normalize = (s) => String(s || '').trim().replace(/\s+/g, ' ');
+// Full-width punctuation and words joined by the scan ("ofa") are not the learner's mistakes, so both sides are cleaned first.
+const normalize = tidy;
 
 function firstMismatch(expected, actual) {
   const a = normalize(expected).split(' ');
@@ -70,7 +80,7 @@ function PracticeLine({ id, label, target, translation, onChecked }) {
     const correct = normalize(answer) === normalize(target);
     const mismatch = correct ? null : firstMismatch(target, answer);
     setResult({ correct, mismatch });
-    onChecked?.(correct);
+    if (correct) onChecked?.(true); // practising again never takes a pass away
   }
 
   return (
@@ -90,7 +100,7 @@ function PracticeLine({ id, label, target, translation, onChecked }) {
       <textarea
         className="aw-memory-input"
         value={answer}
-        onChange={(e) => { setAnswer(e.target.value); setResult(null); onChecked?.(false); }}
+        onChange={(e) => { setAnswer(e.target.value); setResult(null); }}
         placeholder="Che câu gốc, nghe lại rồi gõ nguyên văn câu tiếng Anh tại đây…"
         rows={3}
         spellCheck="false"
@@ -286,9 +296,15 @@ export default function AcademicWritingSprint() {
   const cards = useStore((s) => s.cards);
   const [selectedDay, setSelectedDay] = useState(dayIndexNow() + 1);
 
+  const [tab, setTab] = useState('learn');
+  const tabsRef = useRef(null);
+
   const day = SPRINT_DAYS[selectedDay - 1];
   const saved = allProgress[keyForDay(selectedDay)] || emptyProgress;
   const terms = useMemo(() => day.termIds.map((id) => ACADEMIC_TERM_BY_ID[id]).filter(Boolean), [day]);
+  const [picked, setPicked] = useState(day.termIds);
+  useEffect(() => setPicked(day.termIds), [day]);
+  const practice = useMemo(() => ACADEMIC_TERMS.filter((t) => picked.includes(t.id)), [picked]);
   const dueAcademic = dueCards(cards).filter((c) => c.kind === 'academic').length;
   const exactCount = Object.entries(saved.exact || {}).filter(([key, value]) => key.includes(':definition:') && value).length;
   const totalChecks = SPRINT_DAYS.reduce((n, d) => n + d.tasks.length, 0);
@@ -338,7 +354,15 @@ export default function AcademicWritingSprint() {
           <div><strong>{dueAcademic}</strong><span>thẻ FSRS đến hạn</span></div>
         </div>
         <div className="aw-progress"><span style={{ width: `${Math.round((completedChecks / totalChecks) * 100)}%` }} /></div>
+        <div className="aw-jump">
+          {TABS.slice(1).map(([k, label]) => (
+            <button key={k} type="button" className="aw-button" onClick={() => { setTab(k); tabsRef.current?.scrollIntoView({ block: 'start' }); }}>{label}</button>
+          ))}
+        </div>
       </header>
+
+      <details className="aw-guide">
+      <summary>Nguyên tắc và khung giờ học</summary>
 
       <section className="aw-panel aw-method">
         <div className="aw-panel-heading"><div><span className="aw-overline">HOW TO LEARN</span><h2>Nguyên tắc học trong tuần này</h2></div><Link className="aw-text-link" to="/review">Hàng đợi FSRS →</Link></div>
@@ -368,6 +392,8 @@ export default function AcademicWritingSprint() {
         </div>
       </section>
 
+      </details>
+
       <div className="aw-layout">
         <aside className="aw-days">
           <div className="aw-panel">
@@ -396,6 +422,17 @@ export default function AcademicWritingSprint() {
             <div className="aw-day-expect">Mục tiêu hôm nay: {terms.map((t) => t.term).join(' · ')}</div>
           </section>
 
+          <div className="tabs" style={{ margin: 0 }} ref={tabsRef}>
+            {TABS.map(([k, label]) => (
+              <button key={k} type="button" className={'tab' + (tab === k ? ' on' : '')} onClick={() => setTab(k)}>{label}</button>
+            ))}
+          </div>
+          {tab !== 'learn' && <section className="aw-panel"><TermPicker dayTerms={terms} picked={picked} onChange={setPicked} /></section>}
+          {tab === 'memory' && <MemoryLadder key={picked.join()} terms={practice} />}
+          {tab === 'drills' && <SprintDrills key={picked.join()} terms={practice} />}
+          {tab === 'apply' && <SprintApply terms={practice} />}
+
+          {tab === 'learn' && <>
           <DailyListening day={day} terms={terms} />
 
           <section className="aw-panel">
@@ -458,6 +495,8 @@ export default function AcademicWritingSprint() {
             <div><span className="aw-overline">DAILY STANDARD</span><h2>{dayPassed ? 'Ngày học đã đạt chuẩn' : 'Chưa hoàn thành ngày học'}</h2><p>{dayPassed ? 'Đã hoàn thành checklist, đạt ít nhất 80% quiz và đạt yêu cầu nhớ nguyên văn.' : `Cần hoàn thành checklist, đạt ít nhất 80% quiz${exactRequired ? ` và gõ khớp nguyên văn đủ ${dayExactLines} câu (hiện ${exactCount}/${dayExactLines}).` : '.'}`}</p></div>
             <span className="aw-completion-mark">{dayPassed ? '✓' : `${saved.checks.length}/${day.tasks.length}`}</span>
           </section>
+
+          </>}
 
           <div className="aw-page-nav">
             <button type="button" className="aw-button secondary" disabled={selectedDay === 1} onClick={() => setSelectedDay((d) => d - 1)}>← Ngày trước</button>

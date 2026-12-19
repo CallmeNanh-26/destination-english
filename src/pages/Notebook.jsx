@@ -55,7 +55,7 @@ export default function Notebook() {
               </button>
               <span className="muted">{n.vi || <em>chưa có nghĩa</em>}</span>
               <span className="spacer" />
-              {n.unit && <span className="badge">{findUnit(n.unit)?.content?.title || n.unit}</span>}
+              {n.unit && <span className="badge">{n.unit === 'academic-writing' ? '7-Day Sprint' : findUnit(n.unit)?.content?.title || n.unit}</span>}
             </div>
             {open === n.id && (
               <div className="vocab-detail">

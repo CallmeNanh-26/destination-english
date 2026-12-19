@@ -2,6 +2,7 @@
 // and save it into the notebook.
 import { hasKey, lookupPhrase } from './ai';
 import { addNote } from './collect';
+import { getState } from './store';
 
 async function freeDictionary(text) {
   const base = import.meta.env.DEV ? '/dict-api' : 'https://api.dictionaryapi.dev';
@@ -19,31 +20,39 @@ async function freeDictionary(text) {
   };
 }
 
-export async function lookupAndSave(text, context, unit) {
+// The word is saved right away (so it is never lost) and completed when the lookup returns.
+// `vi` is the learner's own meaning and wins over the looked-up one; onSaved(id) runs after the first save.
+export async function lookupAndSave(text, context, unit, vi = '', onSaved) {
   text = text.trim();
+  const own = { text, unit, context, vi: vi.trim() };
+  const known = Object.values(getState().notebook).find((n) => n.text === text);
+  const id = addNote(filled({ ...own, ex: known?.ex?.length ? known.ex : [context].filter(Boolean) }));
+  onSaved?.(id);
   const [dict, ai] = await Promise.all([
     freeDictionary(text).catch(() => null),
     hasKey() ? lookupPhrase(text, context).catch((e) => ({ error: e.message })) : null,
   ]);
   const entry = {
-    text,
-    unit,
-    context: context || '',
-    pos: ai?.pos || dict?.pos || '',
-    ipa: ai?.ipa || dict?.ipa || '',
-    audio: dict?.audio || '',
-    vi: ai?.vi || '',
-    en: ai?.en || dict?.en || '',
+    ...own,
+    pos: ai?.pos || dict?.pos,
+    ipa: ai?.ipa || dict?.ipa,
+    audio: dict?.audio,
+    vi: own.vi || ai?.vi,
+    en: ai?.en || dict?.en,
     ex: [context, ...(ai?.ex || (dict?.ex ? [dict.ex] : []))].filter(Boolean),
-    col: ai?.col || [],
-    syn: ai?.syn || [],
-    ant: ai?.ant || [],
+    col: ai?.col,
+    syn: ai?.syn,
+    ant: ai?.ant,
   };
-  const id = addNote(entry);
+  // Skip when the learner deleted the word during the lookup.
+  if (getState().notebook[id]) addNote(filled(entry));
   const warning = ai?.error
     ? ai.error
-    : !hasKey()
-      ? 'Chưa có Gemini key nên chưa có nghĩa tiếng Việt – bạn có thể tự điền trong Sổ tay.'
+    : !hasKey() && !own.vi
+      ? 'Chưa có Gemini key nên chưa tra được nghĩa tiếng Việt, bạn có thể tự điền trong Sổ tay.'
       : '';
   return { id, entry, warning };
 }
+
+// Only what was found, so a failed lookup never wipes details saved earlier.
+const filled = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => (Array.isArray(v) ? v.length : v)));

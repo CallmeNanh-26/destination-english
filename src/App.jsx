@@ -5,6 +5,7 @@ import Home from './pages/Home.jsx';
 import UnitPage from './pages/UnitPage.jsx';
 import GrammarList from './pages/GrammarList.jsx';
 import Terms from './pages/Terms.jsx';
+import QuickNote from './components/QuickNote.jsx';
 import Notebook from './pages/Notebook.jsx';
 import Review from './pages/Review.jsx';
 import Errors from './pages/Errors.jsx';
@@ -64,6 +65,7 @@ export default function App() {
           <Route path="/account" element={<AccountPage />} />
         </Routes>
       </main>
+      <QuickNote />
       <nav className="bottom-nav">
         <Nav due={due} />
       </nav>

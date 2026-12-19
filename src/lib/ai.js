@@ -230,6 +230,47 @@ Return a JSON array: [{"vi": "câu tiếng Việt", "ref": "natural English refe
   );
 }
 
+const WORD_EX_SCHEMA = {
+  type: 'ARRAY',
+  items: obj({ t: { type: 'STRING', enum: ['mcq', 'gap', 'fix', 'tr'] }, word: str, q: str, options: strList, answer: str, vi: str, explain: str }),
+};
+
+// Fresh mixed exercises around the chosen words, returned as items for ExerciseSection. Malformed items are dropped.
+export async function makeWordExercises(words, count = 10, onStatus) {
+  const raw = await askGemini(
+    `${TUTOR}
+Create ${count} varied exercises that practise these English words/phrases (cover every word at least once if possible):
+${words.map((w) => `- ${w}`).join('\n')}
+
+Mix these four types evenly:
+- "mcq": a question or sentence in which the word's meaning or use is tested. "options": 4 choices, exactly one correct; "answer": the correct option, copied exactly.
+- "gap": a new sentence with exactly one ___ where the target word (in the right form) goes; the context must make the answer clear. "answer": the missing word(s).
+- "fix": a sentence with one mistake in using the target word (form, preposition, collocation). "answer": the whole corrected sentence.
+- "tr": a natural Vietnamese sentence in "vi" to translate with the target word. "answer": the English translation. "q" is empty.
+Use new contexts (study, work, daily life, opinions), level B1 to IELTS 7. "options" is empty except for mcq. "vi" is empty except for tr.
+"explain": one short Vietnamese sentence. Return a JSON array.`,
+    { schema: WORD_EX_SCHEMA, onStatus },
+  );
+  const items = raw.map(toExerciseItem).filter(Boolean);
+  if (!items.length) throw new Error('AI chưa tạo được bài hợp lệ, hãy thử lại.');
+  return items;
+}
+
+export function toExerciseItem({ t, word, q, options, answer, vi, explain }) {
+  if (!answer) return null;
+  if (t === 'tr') return vi ? { t, vi, ref: answer, focus: word } : null;
+  if (!q) return null;
+  if (t === 'mcq') {
+    const a = (options || []).indexOf(answer);
+    return a >= 0 && options.length >= 2 ? { t, q, o: options, a, ex: explain } : null;
+  }
+  if (t === 'gap') {
+    const parts = q.split(/_{2,}/);
+    return parts.length === 2 ? { t, q: parts.join('___'), a: [answer], ex: explain } : null;
+  }
+  return t === 'fix' ? { t, q, a: [answer], ex: explain } : null;
+}
+
 export function lookupPhrase(text, context) {
   return askGemini(`${TUTOR}
 Dictionary entry for the English word or phrase "${text}"${context ? ` as used in: "${context}"` : ''}.

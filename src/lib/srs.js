@@ -65,3 +65,12 @@ export function forecast(cards, days = 30) {
   }
   return counts.map((n, i) => ({ date: new Date(start.getTime() + i * 86400000), n }));
 }
+
+// Practice results: a mistake brings the card back soon; a right answer only counts when the card is due,
+// so drilling the same word many times in one day does not push it far into the future.
+export function gradePractice(id, ok) {
+  const entry = getState().cards[id];
+  if (!entry) return;
+  if (!ok) grade(id, Rating.Again);
+  else if (new Date(entry.card.due) <= new Date()) grade(id, Rating.Good);
+}
